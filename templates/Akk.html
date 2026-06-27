@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Вход / Регистрация</title>
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <link rel="stylesheet" href="/static/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      height: 100vh;
+      margin: 0;
+    }
+
+    #uimg{
+      border-radius: 30vh;
+      width: 20vh;
+      height: 20vh;
+      border: none;
+    }
+
+    #user{
+      display: flex;
+      justify-content: start;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    #ak{
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-top: 9vh;
+    }
+
+    button {
+      width: 20%;
+      padding: 10px;
+      background: rgb(110, 144, 184);
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      margin-left: 9vh;
+      height: 4.5vh;
+    }
+
+    #button {
+      margin-bottom: 10px;
+    }
+
+    #more{
+      display: flex;
+      justify-content: center;
+      margin-top: 9vh;
+      margin-bottom: 0vh;
+    
+    }
+
+    #av {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    #vatar_input {
+      height: 4.5vh;
+    }
+    
+  </style>
+</head>
+<body>
+<div>
+    <div id="head">
+        <ul class="menu">
+            <li>
+                <a href="/">Меню</a>
+            </li>
+            <li >
+                <a href=""><i>Каталог</i></a>
+                <ul class="submenu">
+                    <li><a href="electronics">Электронника</a></li>
+                    <li><a href="cloths">Одежда</a></li>
+                    <li><a href="shoes">Обувь</a></li>
+                    <li><a scr="https://steamcommunity.com/profiles/76561199581919434/">...</a></li>
+                </ul>
+            </li>
+            <li>
+                <input id="input" type="search"></input>
+            </li>
+            <li >
+                <a href=""><i class="fa fa-globe"></i></a>
+                <ul class="submenu">
+                    <li><a href="/Reg">Аккаунт</a></li>
+                    <li><a href="Buy">Корзина</a></li>
+                </ul>
+            </li>
+        </ul>
+</div>
+
+<div id="ak">
+      {% for product in products %}
+            <img id="uimg" src="{{product[1]}}">
+    {% endfor %}
+
+    <form method="POST"  action="/upload" enctype="multipart/form-data">
+      <div id="av">
+        <input id="vatar_input" type="file" name="avatar">
+        <button id="button" type="submit">Загрузить</button>
+      </div>
+    </form>
+<div id="user">
+    <h1>{{c}}</h1>
+    <a href="/logout">Выйти</a>
+</div>
+<button id="button">Заказы</button>
+</div>
+
+
+<h2 id="more">Может вас заинтересовать</h2>
+
+    <div id="cardmain">
+    <div id="card">
+
+    <div class="card">
+    <img src="{{gg}}" alt="">
+    <h1>{{Name}}</h1>
+    <h2>Цена- {{cena}}</h2>
+    <button id="buy" href="Buy"><a href="Buy">Купить</a></button>
+    </div>
+
+    <div class="card">
+    <img src="{{gg1}}" alt="">
+    <h1>{{Name1}}</h1>
+    <h2>Цена- {{cena1}}</h2>
+    <button id="buy" href="Buy"><a href="Buy">Купить</a></button>
+    </div>
+
+    <div class="card">
+    <img src="{{gg2}}" alt="">
+    <h1>{{Name2}}</h1>
+    <h2>Цена- {{cena2}}</h2>
+    <button id="buy" href="Buy"><a href="Buy">Купить</a></button>
+    </div>
+
+    <div class="card">
+    <img src="{{gg3}}" alt="">
+    <h1>{{Name3}}</h1>
+    <h2>Цена- {{cena3}}</h2>
+    <button id="buy" href="Buy"><a href="Buy">Купить</a></button>
+    </div>
+
+    </div>
+
+    <div id="card">
+
+    <div class="card">
+    <img src="{{gg4}}" alt="">
+    <h1>{{Name4}}</h1>
+    <h2>Цена- {{cena4}}</h2>
+    <button id="buy" href="Buy"><a href="Buy">Купить</a></button>
+    </div>
+
+    <div class="card">
+    <img src="{{gg5}}" alt="">
+    <h1>{{Name5}}</h1>
+    <h2>Цена- {{cena5}}</h2>
+    <button id="buy" href="Buy"><a href="Buy">Купить</a></button>
+    </div>
+
+    <div class="card">
+    <img src="{{gg6}}" alt="">
+    <h1>{{Name6}}</h1>
+    <h2>Цена- {{cena6}}</h2>
+    <button id="buy" href="Buy"><a href="Buy">Купить</a></button>
+    </div>
+
+    <div class="card">
+    <img src="{{gg7}}" alt="">
+    <h1>{{Name7}}</h1>
+    <h2>Цена- {{cena7}}</h2>
+    <button id="buy" href="Buy"><a href="Buy">Купить</a></button>
+    </div>
+
+    </div>
+    </div>
+
+<footer>
+    <div id="foot">
+    <p>Поддержка</p>
+    <p>Номер телефона: 8-917-289-48-81</p>
+    </div>
+</footer>
+
+</body>
+</html>

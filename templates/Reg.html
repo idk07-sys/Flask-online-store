@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Вход / Регистрация</title>
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <link rel="stylesheet" href="/static/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f9;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .form-container {
+      background: white;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      width: 320px;
+      text-align: center;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .form {
+      display: none;
+    }
+
+    .form.active {
+      display: block;
+    }
+
+    h2 {
+      margin-bottom: 20px;
+      color: #333;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+      border: 1px solid #ddd;
+      border-radius: 5px;
+      box-sizing: border-box;
+    }
+
+    button {
+      width: 100%;
+      padding: 10px;
+      background: rgb(110, 144, 184);
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    button:hover {
+      background: rgb(126, 155, 189);
+    }
+
+    .switch {
+      margin-top: 15px;
+      color: #555;
+    }
+
+    .switch a {
+      color: rgb(110, 144, 184);
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .switch a:hover {
+      text-decoration: underline;
+    }
+
+    #reg {
+      display: flex;
+      justify-content: center;
+      margin-top: 30vh;
+    }
+  </style>
+</head>
+<body>
+<div>
+    <div id="head">
+        <ul class="menu">
+            <li>
+                <a href="/">Меню</a>
+            </li>
+            <li >
+                <a href=""><i>Каталог</i></a>
+                <ul class="submenu">
+                    <li><a href="electronics">Электронника</a></li>
+                    <li><a href="cloths">Одежда</a></li>
+                    <li><a href="shoes">Обувь</a></li>
+                    <li><a scr="https://steamcommunity.com/profiles/76561199581919434/">...</a></li>
+                </ul>
+            </li>
+            <li>
+                <input id="input" type="search"></input>
+            </li>
+            <li >
+                <a href=""><i class="fa fa-globe"></i></a>
+                <ul class="submenu">
+                    <li><a href="/Reg">Аккаунт</a></li>
+                    <li><a href="Buy">Корзина</a></li>
+                </ul>
+            </li>
+        </ul>
+</div>
+  <div id="reg">
+  <div class="form-container">
+ 
+    <form action="/Akk" method="post">
+    <div id="login-form" class="form active">
+      <h2>Вход</h2>
+      <input type="text", name="Email" id="login-email" placeholder="Email" required />
+      <input type="text", name="password" id="login-password" placeholder="Пароль" required />
+      <button id="login-btn" type="submit">Войти</button>
+      <div class="switch">
+        Нет аккаунта? <a id="show-register">Зарегистрироваться</a>
+      </div>
+    </div>
+    </form>
+
+    <form action="/Ak" method="post">
+    <div id="register-form" class="form">
+      <h2>Регистрация</h2>
+      <input type="text", name="uname" id="register-name" placeholder="Имя" required />
+      <input type="text", name="Email" id="register-email" placeholder="Email" required />
+      <input type="text", name="password" id="register-password" placeholder="Пароль" required />
+      <button id="login-btn" type="submit">Зарегистрироваться</button>
+    </form>
+      
+      <div class="switch">
+        Уже есть аккаунт? <a id="show-login">Войти</a>
+      </div>
+    </div>
+  </div>
+  </div>
+ <script>
+    $(document).ready(function() {
+      $('#show-register').on('click', function() {
+        $('#login-form').removeClass('active');
+        $('#register-form').addClass('active');
+      });
+
+      $('#show-login').on('click', function() {
+        $('#register-form').removeClass('active');
+        $('#login-form').addClass('active');
+      });
+
+    });
+  </script>
+  
+</body>
+</html>

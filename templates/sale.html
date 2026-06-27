@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Главная</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="/static/style.js">
+    
+</head>
+    <style>
+        .product { border: 1px solid #ccc; padding: 1vh; margin: 1vh; border-radius: 8px; background: rgb(209, 226, 247); width: 33vh;}
+        .price { color: rgb(0, 110, 255); font-weight: bold; }
+        #product {display: grid;  grid-template-columns: repeat(5, 1fr); margin-top: 5vh;}
+        .img {width: 33vh; height: 35vh; display: flex; justify-content: center; align-items: center;}
+    </style>
+<body>
+    
+<div>
+    <div id="head">
+        <ul class="menu">
+            <li>
+                <a href="/">Меню</a>
+            </li>
+            <li >
+                <a href=""><i>Каталог</i></a>
+                <ul class="submenu">
+                    <li><a href="electronics">Электронника</a></li>
+                    <li><a href="cloths">Одежда</a></li>
+                    <li><a href="shoes">Обувь</a></li>
+                    <li><a scr="https://steamcommunity.com/profiles/76561199581919434/">...</a></li>
+                </ul>
+            </li>
+            <li>
+                <input id="input" type="search"></input>
+            </li>
+            <li >
+                <a href=""><i class="fa fa-globe"></i></a>
+                <ul class="submenu">
+                    <li><a href="/Reg">Аккаунт</a></li>
+                    <li><a href="Buy">Корзина</a></li>
+                </ul>
+            </li>
+        </ul>
+</div>
+
+<div id="product">
+    {% if products %}
+        {% for product in products %}
+            <div class="product">
+                <img class="img" scr="" href="">
+                <!-- Исправлены индексы: product[1] - name, product[2] - price, product[3] - description -->
+                <h3>{{ product[1] }}</h3>
+                <p class="price">{{ product[2] }} ₽</p>
+                <p>{{ product[3] or 'Без описания' }}</p>
+                <form action="/cart/{{ product[0] }}">
+                    <button id="buy" ><a>Купить</a></button>
+                </form>
+            </div>
+        {% endfor %}
+    {% else %}
+        <p>Нет товаров в наличии.</p>
+    {% endif %}
+</div>
+
+<footer>
+    <div id="foot">
+    <p>Поддержка</p>
+    <p>Номер телефона: 8-917-289-48-81</p>
+    </div>
+</footer>
+
+</body>
+</html>
